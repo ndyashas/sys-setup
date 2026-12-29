@@ -1,0 +1,12 @@
+# Common shell aliases
+alias cdo='cd $OLDPWD'
+alias r='reset'
+alias a='ls -l'
+alias aa='ls -la'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Git aliases
+alias s='git status'
+alias glog='git log --all --graph --color --decorate=full'
