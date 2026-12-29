@@ -32,7 +32,34 @@ link_file() {
     echo "Linked: $dst -> $src"
 }
 
-link_file "${DOTFILES_DIR}/bash_aliases" "${HOME}/.bash_aliases"
+setup_bash_aliases() {
+    local src="${DOTFILES_DIR}/bash_aliases"
+    local dst="${HOME}/.bash_aliases"
+
+    if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$src")" ]; then
+        echo "Already linked: $dst -> $src"
+        return
+    fi
+
+    if [ -L "$dst" ] && [ ! -e "$dst" ]; then
+        rm "$dst"
+        echo "Removed broken symlink: $dst"
+    fi
+
+    if [ -e "$dst" ]; then
+        if ! grep -Fq "$src" "$dst" 2>/dev/null; then
+            printf '\n# Load sys-setup aliases\n[ -f "%s" ] && . "%s"\n' "$src" "$src" >> "$dst"
+            echo "Added source line for $src to existing $dst"
+        else
+            echo "$dst already sources $src"
+        fi
+    else
+        ln -s "$src" "$dst"
+        echo "Linked: $dst -> $src"
+    fi
+}
+
+setup_bash_aliases
 link_file "${DOTFILES_DIR}/emacs.d/init.el" "${HOME}/.emacs.d/init.el"
 link_file "${DOTFILES_DIR}/gitconfig"     "${HOME}/.gitconfig"
 

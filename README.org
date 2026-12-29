@@ -5,7 +5,7 @@ Minimal, non-invasive dotfile setup for a bash and Emacs terminal workspace with
 ** What's Included
 
 - =setup.sh= :: Self-contained, idempotent setup script.
-- =dotfiles/bash_aliases= :: Core shell navigation and git aliases (linked to =~/.bash_aliases=).
+- =dotfiles/bash_aliases= :: Core shell navigation and git aliases (linked to =~/.bash_aliases=, or sourced from an existing =~/.bash_aliases=).
 - =dotfiles/emacs.d/init.el= :: Minimal Emacs configuration with HTTPS MELPA, =custom.el= isolation, backup directory redirection, line numbers, smooth scrolling, and window keybindings (linked to =~/.emacs.d/init.el=).
 - =dotfiles/gitconfig= :: Git user configuration, =emacs -nw= editor, =main= default branch, and =~/.gitconfig_local= include (linked to =~/.gitconfig=).
 
